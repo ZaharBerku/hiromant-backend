@@ -5,6 +5,9 @@ import {
   IsDateString,
   IsUrl,
   IsInt,
+  MinDate,
+  MaxDate,
+  Matches,
 } from 'class-validator';
 import { HOST_WHITELIST } from 'src/common/constants/hosts';
 import { IClient } from '../types/clients.types';
@@ -22,6 +25,10 @@ export class CreateClientDto
 
   @IsString()
   @IsNotEmpty()
+  @Matches(/^\+380\d{9}$/, {
+    message:
+      'Phone number must be a valid Ukrainian number in format +380XXXXXXXXX',
+  })
   phoneNumber: string;
 
   @IsString()
@@ -31,7 +38,7 @@ export class CreateClientDto
     require_protocol: true,
   })
   @IsOptional()
-  photoLeftHand: string;
+  photoLeftHandUrl: string;
 
   @IsString()
   @IsUrl({
@@ -40,16 +47,19 @@ export class CreateClientDto
     require_protocol: true,
   })
   @IsOptional()
-  photoRightHand: string;
+  photoRightHandUrl: string;
 
   @IsDateString()
+  @MinDate(new Date('1900-01-01'))
+  @MaxDate(new Date())
+  @IsOptional()
   dateOfBirthday: string;
 
   @IsInt()
   @IsNotEmpty()
   userId: number;
 
-  @IsInt()
+  @IsString()
   @IsNotEmpty()
   userName: string;
 }

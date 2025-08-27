@@ -1,12 +1,14 @@
+//@IMPORTANT - DON'T USE OPERATORS IN INTERFACES (LIKE ? OR !). THIS WILL CAUSE ISSUES WITH TYPEORM
+
 export interface IClient {
-  id: number;
+  id: string;
   userId: number;
   userName: string;
   firstName: string;
   lastName: string | null;
   phoneNumber: string;
-  photoLeftHand: string | null;
-  photoRightHand: string | null;
+  photoLeftHandUrl: string | null;
+  photoRightHandUrl: string | null;
   dateOfBirthday: string | null;
   createdAt: Date;
   updatedAt: Date;
